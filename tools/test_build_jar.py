@@ -58,8 +58,9 @@ class BuildJarTests(unittest.TestCase):
         deps={d["modId"]:d for d in metadata["dependencies"]["artifacts_emc"]}
         self.assertEqual(set(deps),{"minecraft","neoforge","projecte","artifacts"})
         self.assertEqual(deps["minecraft"]["versionRange"],"[1.21.1]")
-        self.assertEqual(deps["projecte"]["versionRange"],"[1.1.0]")
-        self.assertEqual(deps["artifacts"]["versionRange"],"[13.2.5]")
+        self.assertEqual(deps["neoforge"]["versionRange"],"[21.1,)")
+        self.assertEqual(deps["projecte"]["versionRange"],"[1.1.0,)")
+        self.assertEqual(deps["artifacts"]["versionRange"],"[13.2.5,)")
         self.assertEqual(json.loads((root/"src/main/resources/pack.mcmeta").read_text())["pack"]["pack_format"],48)
 
     def test_toggle_requires_both_states_with_equal_values(self):

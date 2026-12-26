@@ -12,7 +12,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "src/main/resources"
 VALUES = RES / "data/artifacts_emc/pe_custom_conversions/artifacts_emc.json"
-OUTPUT = ROOT / "build/emc-for-artifacts-0.1.0+forge-1.20.1.jar"
+OUTPUT = ROOT / "build/emc-for-artifacts-0.1.1+forge-1.20.1.jar"
 EXPECTED_IDS = {
     "artifacts:anglers_hat", "artifacts:antidote_vessel", "artifacts:aqua_dashers",
     "artifacts:bunny_hoppers", "artifacts:charm_of_sinking", "artifacts:chorus_totem",
@@ -37,12 +37,12 @@ def validate() -> dict[str, bytes]:
     if metadata.get("modLoader") != "lowcodefml" or metadata.get("loaderVersion") != "[1,)":
         raise ValueError("expected Forge lowcodefml metadata")
     mods = metadata.get("mods", [])
-    if len(mods) != 1 or mods[0].get("modId") != "artifacts_emc" or mods[0].get("version") != "0.1.0":
+    if len(mods) != 1 or mods[0].get("modId") != "artifacts_emc" or mods[0].get("version") != "0.1.1":
         raise ValueError("unexpected Forge addon metadata")
     if mods[0].get("displayName") != "EMC for Artifacts":
         raise ValueError("final series identity mismatch")
     deps = {item.get("modId"): item for item in metadata.get("dependencies", {}).get("artifacts_emc", [])}
-    expected_deps = {"minecraft": "[1.20.1]", "forge": "[47.0.46,)", "projecte": "[1.0.1]", "artifacts": "[9.5.19]"}
+    expected_deps = {"minecraft": "[1.20.1]", "forge": "[47,)", "projecte": "[1.0.1,)", "artifacts": "[9.5.19,)"}
     if set(deps) != set(expected_deps):
         raise ValueError("Forge target dependency set mismatch")
     for mod_id, version in expected_deps.items():

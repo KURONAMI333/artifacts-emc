@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="artifacts_emc"
-version="0.1.0"
+version="0.1.1"
 displayName="EMC for Artifacts"
 authors="KURONAMI"
 description='''
@@ -21,20 +21,20 @@ Adds reviewed ProjectE EMC values to selected Artifacts items. Requires ProjectE
 [[dependencies.artifacts_emc]]
     modId="neoforge"
     type="required"
-    versionRange="[21.1.227,)"
+    versionRange="[21.1,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.artifacts_emc]]
     modId="projecte"
     type="required"
-    versionRange="[1.1.0]"
+    versionRange="[1.1.0,)"
     ordering="AFTER"
     side="BOTH"
 
 [[dependencies.artifacts_emc]]
     modId="artifacts"
     type="required"
-    versionRange="[13.2.5]"
+    versionRange="[13.2.5,)"
     ordering="AFTER"
     side="BOTH"
